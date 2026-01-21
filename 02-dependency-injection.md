@@ -240,8 +240,8 @@ ctx.registerScopedService(taskId, browser2)  # OK - different instance
 graph TB
     QtAppContext --> ServiceLocator
     
-    ServiceLocator --> GlobalRegistry[Global Registry<br/>Dict[str, Any]]
-    ServiceLocator --> ScopedRegistry[Scoped Registry<br/>Dict[str, List[Any]]]
+    ServiceLocator --> GlobalRegistry["Global Registry<br/>Dict[str, Any]"]
+    ServiceLocator --> ScopedRegistry["Scoped Registry<br/>Dict[str, List[Any]]"]
     
     GlobalRegistry --> ConfigService[Config]
     GlobalRegistry --> PublisherService[Publisher]
