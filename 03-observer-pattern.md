@@ -244,8 +244,8 @@ If smart injection fails:
 
 ```mermaid
 graph TB
-    Publisher --> GlobalSubs[Global Subscribers<br/>List]
-    Publisher --> EventSubs[Event-Specific Subscribers<br/>Dict[event, List]]
+    Publisher --> GlobalSubs["Global Subscribers<br/>List"]
+    Publisher --> EventSubs["Event-Specific Subscribers<br/>Dict[event, List]"]
     
     Component1[Component A] -->|notify| Publisher
     Component2[Component B] -->|notify| Publisher
