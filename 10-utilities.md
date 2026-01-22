@@ -79,6 +79,45 @@ shortId = PythonHelper.simpleFormatUuid(uuid)  # First 8 chars
 
 # Random string
 randomStr = PythonHelper.generateRandomString(length=16)
+
+# Async to Sync conversion
+result = PythonHelper.Async2Sync(myAsyncFunction())
+```
+
+### Async2Sync Helper
+
+> [!IMPORTANT]
+> **Use qasync Event Loop**
+> 
+> `Async2Sync` uses the qasync loop bootstrapped by `QtAppContext`.
+> **Do NOT** create new event loops with `asyncio.new_event_loop()`.
+
+```python
+from core.Utils import PythonHelper
+
+# Run async coroutine synchronously
+async def fetchData():
+    # ... async code ...
+    return data
+
+result = PythonHelper.Async2Sync(fetchData())
+```
+
+**Common use case:**
+```python
+from core.Utils import PythonHelper
+from app.services.AsyncAdbExecutor import AsyncAdbExecutor
+
+class MyService:
+    def someMethod(self, deviceId: str):
+        executor = AsyncAdbExecutor.GetInstance(deviceId)
+        
+        # Run async ADB command synchronously
+        result = PythonHelper.Async2Sync(
+            executor.Exec('shell pm list packages')
+        )
+        
+        return result.StdOut
 ```
 
 ## WidgetUtils
