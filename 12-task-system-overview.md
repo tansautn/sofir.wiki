@@ -55,8 +55,8 @@ Execution engine:
 
 State management:
 - Active tasks tracking
-- Failed tasks history
 - Task status monitoring
+- **Reverse Indexing**: Efficient tag-based lookup
 - Signals: taskAdded, taskRemoved, statusChanged
 
 ### TaskScheduler
@@ -139,6 +139,17 @@ chain = taskManager.addChainTask(
         'ProcessTask': ChainRetryBehavior.SKIP_TASK
     }
 )
+```
+
+    }
+)
+```
+
+### Bulk Actions
+
+```python
+# Stop all network tasks
+taskManager.stopTasksByTag('Network')
 ```
 
 ### Persistence

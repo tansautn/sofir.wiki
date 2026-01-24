@@ -29,7 +29,10 @@ class MyTask(AbstractTask):
             maxRetries=0,
             retryDelaySeconds=5,
             failSilently=False,
-            chainUuid=None
+            retryDelaySeconds=5,
+            failSilently=False,
+            chainUuid=None,
+            tags=None
         )
 ```
 
@@ -48,6 +51,18 @@ def _performCancellationCleanup(self):
 def deserialize(cls, data: dict):
     """Deserialize from dict - must implement if isPersistent=True"""
     pass
+def deserialize(cls, data: dict):
+    """Deserialize from dict - must implement if isPersistent=True"""
+    pass
+```
+
+### Tagging
+
+```python
+task.addTag('Network')
+task.removeTag('Network')
+hasTag = task.hasTag('Network')
+tags = task.tags  # Set[str]
 ```
 
 ### Status Management

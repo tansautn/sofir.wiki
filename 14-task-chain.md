@@ -10,7 +10,9 @@
 - Shared context (ChainContext)
 - Per-task retry behaviors
 - Error handling strategies
+- Error handling strategies
 - Progress aggregation
+- **Auto-tagging**: Automaticaly tags children with `_ChainedChild` and `Parent_{UUID}`
 
 ## API Reference
 

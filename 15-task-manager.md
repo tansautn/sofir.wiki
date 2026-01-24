@@ -45,6 +45,18 @@ chain = taskManager.addChainTask(
 taskManager.cancelTask(uuid)
 ```
 
+### Bulk Actions
+
+```python
+# Stop all tasks targeted by tag
+taskManager.stopTasksByTag('Network')
+# Include chained children (danger zone)
+taskManager.stopTasksByTag('Network', includeChainedChildren=True)
+
+# Pause all tasks targeted by tag
+taskManager.pauseTasksByTag('HeavyComputation')
+```
+
 ### Get Status
 
 ```python
