@@ -12,13 +12,14 @@
 - Serialization/deserialization
 - Retry mechanism
 - Cancellation support
+- Unique Task support
 
 ## API Reference
 
 ### Constructor
 
 ```python
-from core.taskSystem import AbstractTask
+from core.taskSystem import AbstractTask, UniqueType
 
 class MyTask(AbstractTask):
     def __init__(self, name, **kwargs):
@@ -32,7 +33,9 @@ class MyTask(AbstractTask):
             retryDelaySeconds=5,
             failSilently=False,
             chainUuid=None,
-            tags=None
+            tags=None,
+            uniqueType=UniqueType.NONE
+        )
         )
 ```
 
@@ -91,6 +94,40 @@ data = task.serialize()
 # Custom fields
 class MyTask(AbstractTask):
     serializables = ['customField1', 'customField2']
+```
+
+## Unique Tasks
+
+Allows preventing duplicate tasks from being queued or running concurrently.
+
+### Concepts
+
+**UniqueType Enum**:
+- `UniqueType.NONE`: No uniqueness constraint (default).
+- `UniqueType.JOB`: **Global Uniqueness**. Ensures only one instance exists in the system (Pending OR Running). If a duplicate is added, it is ignored (deduplicated).
+- `UniqueType.UNTIL_PROCESSING`: **Queue Uniqueness**. Ensures only one instance exists in the **Pending** queue. Once the task starts running, another instance can be added to the queue.
+
+**uniqueVia()**:
+- Defines the unique key for the task.
+- Default: Returns `self.__class__.__name__` (Class-based uniqueness).
+- Override to provide granular uniqueness (e.g., per file, per ID).
+
+### usage
+
+```python
+from core.taskSystem import AbstractTask, UniqueType
+
+class ProcessFileTask(AbstractTask):
+    def __init__(self, filePath):
+        super().__init__(
+            name=f'Process {filePath}',
+            uniqueType=UniqueType.JOB  # Only one task for this file allowed globally
+        )
+        self.filePath = filePath
+
+    def uniqueVia(self) -> str:
+        # Unique per file path
+        return f"{self.__class__.__name__}_{self.filePath}"
 ```
 
 ## Task Status

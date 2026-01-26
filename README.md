@@ -118,6 +118,9 @@ graph TB
 
 20. [**Common Use Cases**](20-common-use-cases.md) - Recipes và examples
 21. [**Improvement Suggestions**](21-improvement-suggestions.md) - Đề xuất cải tiến
+22. [**Pixi Guide**](22-pixi-guide.md) - Hướng dẫn sử dụng Pixi vs Pip
+23. [**CLI Scripts**](23-cli-scripts.md) - Hướng dẫn sử dụng scripts tiện ích
+24. [**Testing**](24-testing.md) - Hướng dẫn chạy test và viết test
 
 ## Key Concepts
 
