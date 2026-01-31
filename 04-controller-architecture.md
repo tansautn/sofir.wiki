@@ -30,15 +30,16 @@ class MyController(BaseController, QWidget):
         pass
 ```
 
-**Inheritance order:** UI class first, BaseController second
+**Inheritance order:** UI class first, BaseController second, Widget (from Qt) last
 
 ```python
 # ✅ Correct
-class MyController(QWidget, BaseController):
+class MyController(UI_Complied, BaseController, QWidget):
     pass
-
+class MyController(UI_MainWindow, BaseController, QMainWindow):
+    pass
 # ❌ Wrong
-class MyController(BaseController, QWidget):
+class MyController(QWidget, BaseController):
     pass
 ```
 
